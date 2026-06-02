@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving in Waves | Premium Yoga</title>
+    <!-- Google Fonts for a Luxurious Vibe -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #333;
+            background: #051014;
+            overflow-x: hidden;
+        }
+
+        /* Reusable Glassmorphism Class */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        h2 {
+            font-size: 48px;
+            color: #d4af37;
+            /* Old Money Gold */
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a8b2d1;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 16, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ccd6f6;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        /* General Section Layout */
+        section {
+            padding: 120px 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero Section with Fixed Background */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(5, 16, 20, 0.6), rgba(5, 16, 20, 0.8)), url('https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            padding-top: 80px;
+        }
+
+        #home h1 {
+            font-size: 80px;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        #home p {
+            font-size: 22px;
+            color: #ccd6f6;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background-color: transparent;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid #d4af37;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #d4af37;
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .btn:hover {
+            color: #051014;
+            font-weight: bold;
+        }
+
+        .btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Shared Background for content sections */
+        .content-bg {
+            background: radial-gradient(circle at top right, #0a1f2e, #051014);
+        }
+
+        /* Grid Layout */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* Services Cards */
+        .service-card {
+            padding: 50px 40px;
+            text-align: center;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            color: #ccd6f6;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Blog Section */
+        .blog-card {
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-content {
+            padding: 35px;
+        }
+
+        .blog-content h3 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .blog-content p {
+            color: #a8b2d1;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .read-more:hover {
+            border-color: #d4af37;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-container {
+            position: relative;
+            padding: 20px;
+        }
+
+        .about-img-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            z-index: 1;
+            transform: translate(20px, 20px);
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 16px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-text h2 {
+            text-align: left;
+        }
+
+        .about-text p {
+            color: #ccd6f6;
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-family: 'Lato', sans-serif;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            height: 160px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: #d4af37;
+            color: #051014;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #f3ce56;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #02080a;
+            color: #495670;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img-container::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            #home h1 {
+                font-size: 50px;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">Moving in Waves</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <h1>Absolute Mastery</h1>
+            <p>Elevate your existence. Experience a discipline that merges timeless elegance with supreme physical
+                control.</p>
+            <a href="#services" class="btn">Initiate Journey</a>
+        </div>
+    </section>
+
+    <div class="content-bg">
+        <section id="services">
+            <div class="container">
+                <h2>Elite Services</h2>
+                <p class="subtitle">Curated practices engineered for those who demand excellence in every breath.</p>
+                <div class="grid-3">
+                    <div class="service-card glass-panel">
+                        <h3>Power Vinyasa</h3>
+                        <p>A relentless flow designed to forge unbreakable strength and exceptional endurance. Master
+                            the mechanics of your body.</p>
+                    </div>
+                    <div class="service-card glass-panel">
+                        <h3>Private Mentorship</h3>
+                        <p>Exclusive, 1-on-1 intensive coaching. Break through your physical and mental plateaus with
+                            absolute precision.</p>
+                    </div>
+                    <div class="service-card glass-panel">
+                        <h3>Tactical Stillness</h3>
+                        <p>Advanced breathwork and focus techniques to maintain dominance and calm in high-pressure
+                            environments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog">
+            <div class="container">
+                <h2>The Wave Journal</h2>
+                <p class="subtitle">High-level insights on biomechanics, focus, and optimizing your daily performance.
+                </p>
+                <div class="grid-3">
+                    <div class="blog-card glass-panel">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80"
+                            alt="Yoga Pose">
+                        <div class="blog-content">
+                            <h3>The Architecture of Alignment</h3>
+                            <p>Why perfecting your foundational mechanics is the ultimate secret to unlocking raw power.
+                            </p>
+                            <a href="#" class="read-more">Read Insight</a>
+                        </div>
+                    </div>
+                    <div class="blog-card glass-panel">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80"
+                            alt="Ocean Waves">
+                        <div class="blog-content">
+                            <h3>Embracing Resistance</h3>
+                            <p>How top performers use physical discomfort as a tool for massive psychological growth.
+                            </p>
+                            <a href="#" class="read-more">Read Insight</a>
+                        </div>
+                    </div>
+                    <div class="blog-card glass-panel">
+                        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=600&q=80"
+                            alt="Meditation">
+                        <div class="blog-content">
+                            <h3>Stillness as a Weapon</h3>
+                            <p>In a distracted world, absolute focus is the ultimate luxury and competitive advantage.
+                            </p>
+                            <a href="#" class="read-more">Read Insight</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-img-container">
+                    <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80"
+                        alt="Yoga Instructor" class="about-img">
+                </div>
+                <div class="about-text">
+                    <h2>Behind The Waves</h2>
+                    <p>True strength is not loud; it is calculated, fluid, and disciplined. 'Moving in Waves' was
+                        founded for individuals who refuse to settle for mediocrity and seek a higher standard of
+                        living.</p>
+                    <p>My mission is to help you align your physiology and psychology. Through rigorous training and
+                        mindful execution, we transform potential into absolute kinetic power.</p>
+                    <a href="#contact" class="btn" style="margin-top: 20px;">Connect</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Command Your Future</h2>
+                <p class="subtitle">Ready to elevate your standards? Secure your position and let's get to work.</p>
+                <form class="contact-form glass-panel">
+                    <div class="form-group">
+                        <input type="text" placeholder="Enter Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Enter Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="State Your Objectives" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Moving in Waves. Master The Unseen.</p>
+    </footer>
+
+</body>
+
+</html>
